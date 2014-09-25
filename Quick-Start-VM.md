@@ -64,6 +64,8 @@ Datawake Forensic refers to the collection of datawake features used to view an 
 
 #### Domain Loading
 
+For more about domains see [domains](https://github.com/Sotera/Datawake/wiki/Domains)
+
 The default example contains a domain consisting of some darpa memex program information.  You can easily add your own domains.
 
 Create a new empty csv file called mydomain.csv, and edit the file to add your domain information:
@@ -80,4 +82,4 @@ Choose select file, select mydomain.csv and hit submit
 
 [[images/mydomain.png]]
 
-For more information about domains view the wiki pages.
+For more information about domains view the [domains wiki page](https://github.com/Sotera/Datawake/wiki/Domains).
