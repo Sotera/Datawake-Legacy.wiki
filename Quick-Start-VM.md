@@ -16,6 +16,11 @@ While the datawake is designed to operate in conjunction with a cluster running 
 
 ### Test it out
 
+####  Datawake Live
+
+Datawake Live refers to the collection of datawake features used live from the web browser while a user is searching / interacting with internet content.
+
+
 open a new tab
 
 
@@ -44,3 +49,35 @@ This the new tab screen when you have datawake enabled.  Normally you would have
 
 [[images/feature_hover.png]]
 
+
+#### Datawake Forensic
+
+Datawake Forensic refers to the collection of datawake features used to view an analyze datawake data.
+
+1. Turn the datawake off or use a different chrome user or incognito tab to visit [localhost:8088/forensic](http://localhost:8088/forensic)
+2. Under Trail near the bottom right of the screen click drop down and select your trail.
+3.  On the left of the screen under 'Link Options' click 'browse path - with adjacent emails'
+4.  A graph showing the pages you visited and the emails extracted from them will be displayed.
+
+[[images/forensic.png]]
+
+
+#### Domain Loading
+
+The default example contains a domain consisting of some darpa memex program information.  You can easily add your own domains.
+
+Create a new empty csv file called mydomain.csv, and edit the file to add your domain information:
+```
+email,myemail@gmail.com
+phone,5555555555
+website,http://www.mywebsite.com
+```
+
+Open the [domain-loader](http://localhost:8088/domain-loader)
+Under 'Domain Name' enter "mydomain"
+Under 'Domain Description' enter 'silly example'
+Choose select file, select mydomain.csv and hit submit
+
+[[images/mydomain.png]]
+
+For more information about domains view the wiki pages.
