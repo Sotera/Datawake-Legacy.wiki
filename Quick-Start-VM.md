@@ -31,7 +31,7 @@ This the new tab screen when you have datawake enabled.  Normally you would have
 
 1. Click ON at the top of the page to enable datawake recording.
 2. Under 'Domain:' use the drop down to select "memex_program"
-3. Under 'Create New Trail' type 'first trail' and hit enter.
+3. Under 'Create New Trail' type 'firsttrail' and hit enter.
 
 [[images/newtab_withtrail.png]]
 
