@@ -1,6 +1,16 @@
-## Datawake Authentication
+The datawake is intended as a multi-user system that enables collaboration and sharing of data, which requires user authentication.  By default all auth in the system is turned off and a single mock user is provided. 
 
-The datawake uses google authentication to validate users and matches user email addresses with a local database to find each users organization.  Users can only access data collected for their own organization.
+### Organization/Team level authentication
+
+One instance of the datawake can support multiple teams or organizations.  Any team member has access to all data gathered by their team, but can not see any data relating to other teams.  
+
+Organization level authentication is done against a simple database table mapping email addresses to org names.  By default when MOCK_AUTH is used for dev environments this table is ignored and all users are added to a default organization.
+
+To load user org mappings see util/datawaketools/orgLoader.py
+
+### Google Autentication
+
+The datawake uses google authentication to validate users.  
 
 **By default authentication is turned OFF** and a single mock user (John Doe) is provided.  To enable authentication you must do the following.
 
@@ -45,5 +55,4 @@ Finally for the chrome extension you'll have to add oath to the manifest.json
         "scopes": ["https://www.googleapis.com/auth/plus.login","https://www.googleapis.com/auth/userinfo.email"]
     },
 ```
-
 
