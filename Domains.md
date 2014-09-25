@@ -2,9 +2,9 @@
 
 The datawake is part of a larger project to improve domain-specific search.  In those terms 'domain' simply refers to a body of knowledge that a user may be interested.  Some example domains could be "Computer Science Research", or "Famous Witches and Wizards".  
 
-### What does mean for the datawake?
+### What does it mean for the datawake?
 
-When we refer to a domain within the datawake what we really mean is a list of Type:Value pairs that make up our knowledge about a subject.  In the default datawake environment we look at 3 types: phone,email, and website. A silly example domain might be;
+When we refer to a domain within the datawake what we really mean is a list of Type:Value pairs that make up our knowledge about a subject.  In the default datawake environment we look at 3 types; phone,email, and website. A silly example domain might be
 
 ```
 email,myemail@gmail.com
