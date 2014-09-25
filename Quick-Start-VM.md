@@ -38,8 +38,8 @@ This the new tab screen when you have datawake enabled.  Normally you would have
 
 [[images/first_query.png]]
 
-1. Once the page is loaded the datawake icon should now show a red number (indicating that there is a domain hit on this page.
-2.Scroll down to the bottom of the page and hover over the highlighted term.  You should see a popup showing the extracted term and provding links to external domain specific tools.
+1. Once the page is loaded the datawake icon should now show a red number indicating that there is a domain hit on this page.
+2. Scroll down to the bottom of the page and hover over the highlighted term.  You should see a popup showing the extracted term and provding links to external domain specific tools.  (If no term is highlighted or the badge at the top of the page isn't read try hitting the refresh button, while it should load correctly right away sometimes the services in the VM can lag behind)
 3.  You can also click on the datawake icon as you did before to see all the information extracted from the current page.
 
 [[images/feature_hover.png]]
