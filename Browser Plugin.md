@@ -16,6 +16,6 @@ Navigate to the location you cloned this project into and select the "DatawakeEx
 
 [[images/extension_installed.png]]
 
-###  Using a deployed datawake server. 
+### Connecting to the datawake server. 
 
-If the you want to connect the plugin to a remote instance of the datawake server rather than the one set up to run locally inside the vagrant vm click on "options" edit the server location and press save.
+To connect the plugin to the datawake server click on "options" edit the server location and press save.
