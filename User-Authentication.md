@@ -15,40 +15,21 @@ The datawake uses google authentication to validate users.
 **By default authentication is turned OFF** and a single mock user (John Doe) is provided.  To enable authentication you must do the following.
 
 1. First do some background reading on using OAuth with google [Using OAuth 2.0 for Login](https://developers.google.com/accounts/docs/OAuth2Login)
-2. Set up a project with google as recommended in step 1. You'll have to set up a client id for the forensic view (and set that client id in the forensic/index.html google-singin-clientid meta field). You'll also need to setup a client ID for the chrome plugin and set that in the manifest.json file.  Details for these steps are included in Google's documentation.
-3. Under util/datawaketools edit your datawakeconfig.py file to set MOCK_AUTH = False
-4. Re-build datawaketools by running python setup.py install from the util directory.
-5. For the datawake extension replace js/singin.js with js/prod_singin.js
-6. For the forensic view edit forensic/index.html.  Add your google client-id and edit the script near the top of the file to read..
+
+## The Server
+You need to edit the datawake/conf/datawakeconfig.py file to use Google Auth.
 ```
-<script type="text/javascript">
-    (function() {
-
-        authHelper.setOnLoggedIn(function(){
-            //once a session is established on the datawake server refresh the view
-            refreshForensicView()
-        })
-
-        /* comment out for google auth 
-        authHelper.onSignInCallback({'access_token':'123456'})
-        */
-
-        /* comment in to enable google auth auth */
-        var po = document.createElement('script');
-        po.type = 'text/javascript'; po.async = true;
-        po.src = 'https://apis.google.com/js/client:plusone.js?onload=render';
-        var s = document.getElementsByTagName('script')[0];
-        s.parentNode.insertBefore(po, s);
-        
-    })();
-
-    function onSignInCallback(authResult) {
-        authHelper.onSignInCallback(authResult);
-    }
-</script>
+MOCK_AUTH = False
+CLIENT_IDS = ["YOUR CLIENT ID HERE"]
 ```
 
-Finally for the chrome extension you'll have to add oath to the manifest.json
+## DatawakeExtension newTab.html Edit
+Change the scripts at the bottom of the body so that it uses the prod_signin.js instead of signin.js.
+```
+<!--<script src="js/signin.js"></script>-->
+<script src="js/prod_signin.js"></script>
+```
+You also need to add your client id to the manifest.json file.
 ```
    "oauth2": {
         "client_id": "your client id here",
@@ -56,3 +37,66 @@ Finally for the chrome extension you'll have to add oath to the manifest.json
     },
 ```
 
+## Forensic
+```
+<script type="text/javascript">
+    //Make sure you add your client id if you enable.
+    var useGoogleAuth = true;
+    (function () {
+
+        authHelper.setOnLoggedIn(function () {
+            //once a session is established on the datawake server refresh the view
+            refreshForensicView()
+        });
+
+        if (!useGoogleAuth) {
+            authHelper.onSignInCallback({'access_token': '123456'});
+        } else {
+            var po = document.createElement('script');
+            po.type = 'text/javascript'; po.async = true;
+            po.src = 'https://apis.google.com/js/client:plusone.js?onload=render';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(po, s);
+            checkClientId();
+        }
+
+    })();
+
+    function checkClientId(){
+        var clientId = $("meta[name='google-signin-clientid']").attr('content');
+        if(clientId == ""){
+            alert("You have Google Auth Enabled, but forgot to add a client Id!");
+        }
+    }
+
+    function onSignInCallback(authResult) {
+        authHelper.onSignInCallback(authResult);
+    }
+</script>
+```
+You also need to add your client id to index.html in the forensic folder.
+```
+<meta name="google-signin-clientid" content="client id here"/>
+```
+
+## Firefox Addon
+You need to add a google client id and google client secret to firefox.  This can be done by either editing the package.json or going into the add-on preferences (recommended) through firefox itself.
+
+For the package.json:
+```
+{
+            "name": "googleClientId",
+            "title": "The Google Auth Client ID",
+            "description": "(Required if Google Auth is checked) Sets the client id that should be used when using Google Auth.",
+            "type": "string",
+            "value": "VALUE GOES HERE"
+        },
+        {
+            "name": "googleClientSecret",
+            "title": "The Google Auth Client Secret",
+            "description": "(Required if Google Auth is checked) Sets the client secret that should be used when using Google Auth.",
+            "type": "string",
+            "value": "VALUE GOES HERE"
+        }
+```
+You also need to check a box to use google auth in the add-on preferences (recommended).  
