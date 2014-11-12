@@ -23,8 +23,8 @@ MOCK_AUTH = False
 CLIENT_IDS = ["YOUR CLIENT ID HERE"]
 ```
 
-## DatawakeExtension newTab.html Edit
-Change the scripts at the bottom of the body so that it uses the prod_signin.js instead of signin.js.
+## Datawake Chrome Extension
+Change the scripts at the bottom of the body in newTab.html so that it uses the prod_signin.js instead of signin.js.
 ```
 <!--<script src="js/signin.js"></script>-->
 <script src="js/prod_signin.js"></script>
