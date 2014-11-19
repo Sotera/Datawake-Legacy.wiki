@@ -26,7 +26,7 @@ CLIENT_IDS = ["YOUR CLIENT ID HERE"]
 
 
 ## Datawake Chrome Extension
-Change the scripts at the bottom of the body in newTab.html so that it uses the prod_signin.js instead of signin.js.
+Change the scripts at the bottom of the body in newTab.html AND popup.html to use prod_signin.js instead of signin.js.
 ```
 <!--<script src="js/signin.js"></script>-->
 <script src="js/prod_signin.js"></script>
