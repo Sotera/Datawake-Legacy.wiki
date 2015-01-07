@@ -17,10 +17,11 @@ The datawake uses google authentication to validate users.
 1. First do some background reading on using OAuth with google [Using OAuth 2.0 for Login](https://developers.google.com/accounts/docs/OAuth2Login)
 
 ## The Server
-You need to edit the datawake/conf/datawakeconfig.py file to use Google Auth (if using docker skip this and set the set the DW_GOOGLE_CLIENT_IDS environment variable instead).  The Client ids here is for any clients (such as the forensic view web server) that will need to authenticate a user.
+You need to edit the datawake/conf/datawakeconfig.py file to use Google Auth (if using docker skip this and set the set the DW_GOOGLE_CLIENT_IDS environment variable instead,while ensuring that DW_MOCK_AUTH and DW_MOCK_FORENSIC_AUTH are not set).  The Client ids here is for any clients (such as the forensic view web server) that will need to authenticate a user.
 
 ```
 MOCK_AUTH = False
+MOCK_FORENSIC_AUTH = False
 CLIENT_IDS = ["YOUR CLIENT ID HERE"]
 ```
 
