@@ -41,6 +41,14 @@ You also need to add your client id to the manifest.json file.
 ```
 
 ## Forensic
+
+You'll need to edit the forensic/index.html file by setting useGoogleAuth to true and adding your client id
+
+```
+...
+<meta name="google-signin-clientid" content="client id here"/>
+```
+
 ```
 <script type="text/javascript">
     //Make sure you add your client id if you enable.
@@ -77,10 +85,7 @@ You also need to add your client id to the manifest.json file.
     }
 </script>
 ```
-You also need to add your client id to index.html in the forensic folder.
-```
-<meta name="google-signin-clientid" content="client id here"/>
-```
+
 
 ## Firefox Addon
 You need to add a google client id and google client secret to firefox.  This can be done by either editing the package.json or going into the add-on preferences (recommended) through firefox itself.
